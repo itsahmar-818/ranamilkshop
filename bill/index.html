@@ -7,27 +7,27 @@
 <meta name="description" content="Check and download your monthly milk bill from Rana Ahmad Milk Shop, Multan. Enter your mobile number.">
 <link rel="canonical" href="https://ranaahmadmilk.shop/bill/">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#173F6E">
+<meta name="theme-color" content="#7C2D12">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F7F9FA; --surface:#FFFFFF; --soft:#EAF2F7; --navy:#173F6E; --sky:#8CC8E4; --gold:#C4952C; --wa:#1E8E4E;
-  --ink:#10233D; --muted:#5A6B80; --line:rgba(23,63,110,.12); --on-navy:#FFFFFF; --bad:#B42318;
+  --bg:#FCF9F4; --surface:#FFFFFF; --soft:#F7F2EA; --navy:#7C2D12; --sky:#E0C28C; --gold:#C59B4E; --wa:#1E8E4E;
+  --ink:#1D110A; --muted:#8E5E4C; --line:rgba(110,46,23,.12); --on-navy:#FFFFFF; --bad:#B42318;
   --display:"Fraunces", Georgia, serif;
-  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --urdu:"Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
   --ease:cubic-bezier(.22,.8,.2,1);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0C1A2C; --surface:#12243B; --soft:#16304D; --navy:#9CCBEA; --sky:#5FA9CF; --gold:#E0B557;
-  --ink:#EDF3F8; --muted:#9FB0C3; --line:rgba(156,203,234,.16); --on-navy:#0C1A2C; --bad:#F97066;}}
+  --bg:#1D110A; --surface:#18110A; --soft:#2C1A10; --navy:#E3C792; --sky:#D6B074; --gold:#D6B074;
+  --ink:#F5ECDD; --muted:#AE9879; --line:rgba(230,204,160,.16); --on-navy:#1D110A; --bad:#F97066;}}
 :root[data-theme="dark"]{
-  --bg:#0C1A2C; --surface:#12243B; --soft:#16304D; --navy:#9CCBEA; --sky:#5FA9CF; --gold:#E0B557;
-  --ink:#EDF3F8; --muted:#9FB0C3; --line:rgba(156,203,234,.16); --on-navy:#0C1A2C; --bad:#F97066;}
+  --bg:#1D110A; --surface:#18110A; --soft:#2C1A10; --navy:#E3C792; --sky:#D6B074; --gold:#D6B074;
+  --ink:#F5ECDD; --muted:#AE9879; --line:rgba(230,204,160,.16); --on-navy:#1D110A; --bad:#F97066;}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg); color:var(--ink); font:400 16px/1.6 var(--sans); -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column}
@@ -59,7 +59,7 @@ html[lang="ur"] h1{font:600 clamp(30px,5vw,46px)/1.9 var(--urdu); letter-spacing
 .sub{color:var(--muted); max-width:52ch; margin:0}
 
 /* search card */
-.card{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:clamp(18px,3vw,28px); box-shadow:0 1px 0 rgba(16,35,61,.03), 0 18px 50px -30px rgba(16,35,61,.35)}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:clamp(18px,3vw,28px); box-shadow:0 1px 0 rgba(60,34,17,.03), 0 18px 50px -30px rgba(60,34,17,.35)}
 .search{margin-top:28px; max-width:620px}
 .search label{display:block; font-weight:700; font-size:14px; margin-bottom:10px}
 .row{display:flex; gap:10px}
@@ -114,19 +114,19 @@ html[lang="ur"] .acts a, html[lang="ur"] .acts button{font-family:var(--urdu); f
 .wa{display:inline-flex; align-items:center; gap:8px; background:var(--wa); color:#fff; text-decoration:none; padding:12px 18px; border-radius:12px; font-weight:700}
 
 /* viewer */
-.viewer{position:fixed; inset:0; background:rgba(8,18,32,.86); display:none; align-items:flex-start; justify-content:center; overflow:auto; z-index:50; padding:64px 16px 40px; backdrop-filter:blur(4px)}
+.viewer{position:fixed; inset:0; background:rgba(31,18,9,.86); display:none; align-items:flex-start; justify-content:center; overflow:auto; z-index:50; padding:64px 16px 40px; backdrop-filter:blur(4px)}
 .viewer.on{display:flex; animation:fd .25s var(--ease)}
 @keyframes fd{from{opacity:0}}
 .viewer img{max-width:min(720px,100%); width:100%; border-radius:12px; box-shadow:0 30px 80px -20px #000}
 .viewer .x{position:fixed; top:14px; right:14px; display:flex; gap:8px}
-.viewer .x button,.viewer .x a{background:#fff; color:#10233D; border:0; border-radius:999px; padding:10px 16px; font:700 14px/1 var(--sans); cursor:pointer; text-decoration:none}
+.viewer .x button,.viewer .x a{background:#fff; color:#1D110A; border:0; border-radius:999px; padding:10px 16px; font:700 14px/1 var(--sans); cursor:pointer; text-decoration:none}
 
 /* loading overlay — Signature milk loader */
 .lo{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
-  background:rgba(245,248,251,.78);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+  background:rgba(251,249,245,.78);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
   opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
 .lo.on{opacity:1;visibility:visible}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lo{background:rgba(7,21,40,.82)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lo{background:rgba(36,21,11,.82)}}
 footer{margin-top:auto; border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:13px}
 footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important} .bill{opacity:1; transform:none}}
@@ -216,9 +216,9 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wr
     '.rl-st{position:relative;height:58px;width:min(360px,86vw);margin-top:2px}' +
     '.rl-st .s{position:absolute;left:0;right:0;transition:opacity .4s ease,transform .4s ease}' +
     '.rl-st .s.out{opacity:0;transform:translateY(-10px)}.rl-st .s.in{opacity:0;transform:translateY(10px)}' +
-    '.rl-st b{display:block;font:400 20px/1.25 Georgia,"Times New Roman",serif;color:var(--rl-ink,#10233D)}' +
+    '.rl-st b{display:block;font:400 20px/1.25 Georgia,"Times New Roman",serif;color:var(--rl-ink,#1D110A)}' +
     '.rl-st small{display:block;margin-top:5px;font:600 13.5px/1.6 "Noto Nastaliq Urdu","Segoe UI",sans-serif;color:var(--rl-gold,#a77d2b)}' +
-    '.rl-wrap[data-theme="dark"]{--rl-ink:#F3F7FB;--rl-gold:#F1D58A}' +
+    '.rl-wrap[data-theme="dark"]{--rl-ink:#FBF8F3;--rl-gold:#F1D58A}' +
     '.rl-dots::after{content:"";display:inline-block;width:1.1em;text-align:left;animation:rlDots 1.4s steps(4) infinite}' +
     '@keyframes rlDots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}';
   function injectCSS() {
@@ -286,14 +286,14 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wr
       x.clearRect(0, 0, W, H);
 
       var sh = x.createRadialGradient(cx, cy + R + 22, 4, cx, cy + R + 22, R);
-      sh.addColorStop(0, D ? 'rgba(0,0,0,.5)' : 'rgba(16,35,61,.26)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+      sh.addColorStop(0, D ? 'rgba(0,0,0,.5)' : 'rgba(60,34,17,.26)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = sh; x.beginPath(); x.ellipse(cx, cy + R + 22, R * .85, 11, 0, 0, TAU); x.fill();
 
       /* gold ring + ticks */
       x.lineCap = 'round';
-      x.strokeStyle = D ? 'rgba(241,213,138,.14)' : 'rgba(23,63,110,.08)'; x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, RR, 0, TAU); x.stroke();
+      x.strokeStyle = D ? 'rgba(241,213,138,.14)' : 'rgba(110,46,23,.08)'; x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, RR, 0, TAU); x.stroke();
       for (i = 0; i < 60; i++) { var a = -Math.PI / 2 + i / 60 * TAU, on = i / 60 <= shown;
-        x.strokeStyle = on ? (D ? 'rgba(241,213,138,.75)' : 'rgba(201,160,74,.8)') : (D ? 'rgba(255,255,255,.09)' : 'rgba(23,63,110,.08)');
+        x.strokeStyle = on ? (D ? 'rgba(241,213,138,.75)' : 'rgba(201,160,74,.8)') : (D ? 'rgba(255,255,255,.09)' : 'rgba(110,46,23,.08)');
         x.lineWidth = i % 5 ? 1 : 1.6; var r1 = RR + 7, r2 = RR + (i % 5 ? 10 : 13);
         x.beginPath(); x.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); x.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); x.stroke(); }
       x.strokeStyle = gold(cx - RR, cy - RR, cx + RR, cy + RR); x.lineWidth = 5; x.shadowColor = 'rgba(241,213,138,.9)'; x.shadowBlur = D ? 16 : 10;
@@ -304,7 +304,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wr
 
       /* glass */
       var gb = x.createRadialGradient(cx - 26, cy - 34, 8, cx, cy, R);
-      gb.addColorStop(0, D ? 'rgba(210,232,250,.22)' : 'rgba(255,255,255,.95)'); gb.addColorStop(.75, D ? 'rgba(120,170,215,.08)' : 'rgba(225,238,248,.65)'); gb.addColorStop(1, D ? 'rgba(170,210,240,.28)' : 'rgba(190,215,235,.85)');
+      gb.addColorStop(0, D ? 'rgba(244,234,216,.22)' : 'rgba(255,255,255,.95)'); gb.addColorStop(.75, D ? 'rgba(215,180,120,.08)' : 'rgba(247,239,226,.65)'); gb.addColorStop(1, D ? 'rgba(233,212,178,.28)' : 'rgba(235,218,190,.85)');
       x.fillStyle = gb; x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.fill();
 
       /* milk */
@@ -328,7 +328,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wr
       if (LOGO.complete && LOGO.naturalWidth) {
         var pop = mode === 'done' ? back(clamp(dt / .6, 0, 1)) : 0, ls = 32 + pop * 6, ly = cy + Math.sin(t * 1.6) * 2;
         x.save(); x.translate(cx, ly); x.rotate(sway);
-        x.shadowColor = 'rgba(16,35,61,.25)'; x.shadowBlur = 10; x.shadowOffsetY = 3;
+        x.shadowColor = 'rgba(60,34,17,.25)'; x.shadowBlur = 10; x.shadowOffsetY = 3;
         x.beginPath(); x.arc(0, 0, ls + 2, 0, TAU); x.fillStyle = '#fff'; x.fill(); x.shadowBlur = 0; x.shadowOffsetY = 0;
         x.beginPath(); x.arc(0, 0, ls, 0, TAU); x.clip(); x.drawImage(LOGO, -ls, -ls, ls * 2, ls * 2); x.restore();
         x.save(); x.translate(cx, ly); x.strokeStyle = gold(-ls, -ls, ls, ls); x.lineWidth = 2; x.beginPath(); x.arc(0, 0, ls + 2, 0, TAU); x.stroke(); x.restore();
@@ -344,7 +344,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wr
       sgr.addColorStop(0, 'rgba(255,255,255,0)'); sgr.addColorStop(.5, 'rgba(255,255,255,.16)'); sgr.addColorStop(1, 'rgba(255,255,255,0)');
       x.fillStyle = sgr; x.fillRect(sx - 18, cy - R, 36, 2 * R);
       x.restore();
-      x.strokeStyle = D ? 'rgba(255,255,255,.3)' : 'rgba(23,63,110,.18)'; x.lineWidth = 1.4; x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.stroke();
+      x.strokeStyle = D ? 'rgba(255,255,255,.3)' : 'rgba(110,46,23,.18)'; x.lineWidth = 1.4; x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.stroke();
       x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, R - 4, Math.PI * 1.05, Math.PI * 1.42); x.stroke();
 
       /* done: flash + sparks + ✓ */
