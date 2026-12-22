@@ -18,7 +18,7 @@
     nameRo: 'Rana Ahmad Milk Shop',
     whatsapp: '923261970055',                 // order isi number par jayega (92 ke saath, + ke baghair)
     phones: ['0323 6717478'],                // call sirf is number par (0326 sirf WhatsApp AI)
-    hours: [[5, 11], [17, 23]],               // subah 5-11, shaam 5-11 (Pakistan time)
+    hours: [[6, 11], [17, 22]],               // subah 6-11, shaam 5-10 (Pakistan time)
     defaultLang: 'ur',                        // 'ur' = Urdu, 'ro' = Roman Urdu
     side: 'right',                            // 'right' ya 'left'
     offsetBottom: 20,                         // button neeche se kitna upar ho (px)
@@ -99,12 +99,12 @@
 
     deliv:   { ur: 'جی، دکان کے قریب ان علاقوں میں گھر تک ڈیلیوری ہوتی ہے: غلہ منڈی، سنٹرل جیل، کوکا کولا فیکٹری، چوک شاہ عباس، وہاڑی روڈ، ممتاز آباد، قاسم پور کالونی، ہاشمی کینال، سبزواری، شاہ شمس، پیپلز کالونی، رنگیل پور، لکڑ منڈی، چوک شہیداں، ڈیرہ اڈا، نواں شہر، کینٹ، ایس پی چوک، شاہین مارکیٹ، مال ویو ہومز۔ کسی اور علاقے کے لیے پہلے واٹس ایپ پر پوچھ لیں۔ آرڈر کے ساتھ اپنا علاقہ لکھ دیں، ہم بتا دیں گے کہ کب پہنچ سکتی ہے۔',
                ro: 'Ji, dukaan ke qareeb in ilaqon mein ghar tak delivery hoti hai: Ghalla Mandi, Central Jail, Coca-Cola Factory, Chowk Shah Abbas, Vehari Road, Mumtazabad, Qasimpur Colony, Hashmi Canal, Sabzwari, Shah Shams, Peoples Colony, Rangeel Pur, Lakar Mandi, Chowk Shaheedan, Dera Adda, Nawan Shehar, Cantt, SP Chowk, Shaheen Market, Mall View Homes. Kisi aur ilaqe ke liye pehle WhatsApp par pooch lein. Order ke saath apna ilaqa likh dein, hum bata denge ke kab pohanch sakti hai.' },
-    time:    { ur: 'دکان صبح 5 سے 11 بجے اور شام 5 سے رات 11 بجے تک کھلی رہتی ہے۔ {s}۔ واٹس ایپ پر آرڈر کسی بھی وقت بھیج سکتے ہیں۔',
-               ro: 'Dukaan subah 5 se 11 baje aur shaam 5 se raat 11 baje tak khuli rehti hai. Abhi {s}. WhatsApp par order kisi bhi waqt bhej sakte hain.' },
+    time:    { ur: 'دکان صبح 6 سے 11 بجے اور شام 5 سے رات 10 بجے تک کھلی رہتی ہے۔ {s}۔ واٹس ایپ پر آرڈر کسی بھی وقت بھیج سکتے ہیں۔',
+               ro: 'Dukaan subah 6 se 11 baje aur shaam 5 se raat 10 baje tak khuli rehti hai. Abhi {s}. WhatsApp par order kisi bhi waqt bhej sakte hain.' },
     stOpenM: { ur: 'ابھی کھلی ہے، 11 بجے تک', ro: 'Khuli hai, 11 baje tak' },
-    stOpenE: { ur: 'ابھی کھلی ہے، رات 11 بجے تک', ro: 'Khuli hai, raat 11 baje tak' },
+    stOpenE: { ur: 'ابھی کھلی ہے، رات 10 بجے تک', ro: 'Khuli hai, raat 10 baje tak' },
     stShutD: { ur: 'ابھی بند ہے، شام 5 بجے کھلے گی', ro: 'Band hai, shaam 5 baje khulegi' },
-    stShutN: { ur: 'ابھی بند ہے، صبح 5 بجے کھلے گی', ro: 'Band hai, subah 5 baje khulegi' },
+    stShutN: { ur: 'ابھی بند ہے، صبح 6 بجے کھلے گی', ro: 'Band hai, subah 6 baje khulegi' },
     loc:     { ur: 'دکان غلہ منڈی، ملتان میں ہے۔', ro: 'Dukaan Ghalla Mandi, Multan mein hai.' },
     mapBtn:  { ur: 'نقشے پر دیکھیں', ro: 'Naqshe par dekhein' },
     bulk:    { ur: 'شادی، ولیمے اور ہر قسم کی تقریب کے لیے بڑے آرڈر لیتے ہیں۔ تاریخ اور مقدار واٹس ایپ پر بتا دیں، ریٹ اسی وقت مل جائے گا۔',
