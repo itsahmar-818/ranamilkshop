@@ -836,10 +836,9 @@
       var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
       var ty = el('div', 'ty new'); ty.appendChild(el('i')); ty.appendChild(el('i')); ty.appendChild(el('i')); R.body.appendChild(ty); toEnd();
       var done = function () { clearTimeout(timer); if (ty.parentNode) ty.parentNode.removeChild(ty); };
-      return fetch(CONFIG.aiEndpoint, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
-        body: JSON.stringify({ message: hide(raw), rates: rates, history: hist })
-      }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      var body = JSON.stringify({ message: hide(raw), rates: rates, history: hist });
+      var call = function () { return fetch(CONFIG.aiEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined, body: body }); };
+      return call().catch(function (e) { if (e && e.name === 'AbortError') throw e; return call(); }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
         var out = String((j && j.reply) || '').trim().slice(0, 900); if (!out) throw 0;
         done(); push({ r: 'b', k: 't', d: out });
         if (j.whatsapp) push({ r: 'b', k: 'act', d: [{ k: 'wa', l: 'askWa', x: raw }] });
