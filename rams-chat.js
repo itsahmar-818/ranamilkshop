@@ -27,7 +27,7 @@
     followSiteLang: true,                     // website Urdu ho to chat bhi Urdu
     logoUrl: 'https://ranaahmadmilk.shop/img/logo-96.webp', // chat ke upar shop ka logo
     teaser: true,                             // chhota sa salam wala bubble
-    aiEndpoint: '',                           // n8n webhook URL (khali ho to bot apne jawab deta hai)
+    aiEndpoint: 'https://n8n.ranaahmadmilk.shop/webhook/rams-web-chat', // asli AI (n8n + Gemini). Khali ho ya na chale to neeche wale tayyar jawab
     products: [
       { id: 'milk',   ur: 'تازہ دودھ',          ro: 'Doodh',                 price: 230,  unit: 'l',  step: 0.5 },
       { id: 'dahi',   ur: 'دہی',                ro: 'Dahi',                  price: 250,  unit: 'kg', step: 0.5 },
@@ -44,8 +44,8 @@
   /* Text (Urdu aur Roman dono)                                          */
   /* ------------------------------------------------------------------ */
   var T = {
-    hello:   { ur: 'السلام علیکم! میں {shop} کا مددگار ہوں۔ ریٹ پوچھیں، آرڈر لکھوائیں یا کوئی بھی سوال کریں۔',
-               ro: 'Assalam o Alaikum! Main {shop} ka madadgar hoon. Rate poochein, order likhwayein ya koi bhi sawal karein.' },
+    hello:   { ur: 'السلام علیکم! میں {shop} کا AI مددگار ہوں۔ ریٹ پوچھیں، آرڈر لکھوائیں یا کوئی بھی سوال کریں۔',
+               ro: 'Assalam o Alaikum! Main {shop} ka AI madadgar hoon. Rate poochein, order likhwayein ya koi bhi sawal karein.' },
     teaser:  { ur: 'السلام علیکم! ریٹ یا آرڈر، یہاں پوچھ لیں۔', ro: 'Assalam o Alaikum! Rate ya order, yahan pooch lein.' },
     ph:      { ur: 'سوال لکھیں یا آرڈر بتائیں', ro: 'Sawal likhein ya order batayein' },
     phName:  { ur: 'اپنا نام لکھیں', ro: 'Apna naam likhein' },
@@ -148,7 +148,6 @@
   function save() {
     try { localStorage.setItem(LS, JSON.stringify({ lang: S.lang, cart: S.cart, msgs: S.msgs.slice(-40), name: S.name, addr: S.addr })); } catch (e) {}
   }
-  var SID = Math.random().toString(36).slice(2) + Date.now().toString(36);
 
   /* ------------------------------------------------------------------ */
   /* Helpers                                                             */
@@ -820,21 +819,45 @@
     }
   }
   function unsure(raw) {
-    var fallback = function () { return bot([txt('unsure'), { k: 'act', d: [{ k: 'wa', l: 'askWa', x: raw || t('waHi') }] }]); };
+    return bot([txt('unsure'), { k: 'act', d: [{ k: 'wa', l: 'askWa', x: raw || t('waHi') }] }]);
+  }
+  /* Asli AI. Naam, pata aur phone number AI ko nahi bheje jate. Masla ho to fallback (tayyar jawab). */
+  function hide(s) {
+    s = String(s);
+    [S.name, S.addr].forEach(function (x) { if (x && x.length > 2) s = s.split(x).join('...'); });
+    return s.replace(/[+\d][\d\s-]{8,}\d/g, '...');
+  }
+  function askAI(raw, fallback) {
     if (!CONFIG.aiEndpoint || !window.fetch) return fallback();
-    var hist = S.msgs.filter(function (m) { return m.k === 't'; }).slice(-8).map(function (m) { return { role: m.r === 'u' ? 'user' : 'assistant', text: m.d }; });
-    var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
-    var ty = el('div', 'ty new'); ty.appendChild(el('i')); ty.appendChild(el('i')); ty.appendChild(el('i')); R.body.appendChild(ty); toEnd();
-    var done = function () { clearTimeout(timer); if (ty.parentNode) ty.parentNode.removeChild(ty); };
-    return fetch(CONFIG.aiEndpoint, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
-      body: JSON.stringify({ message: raw, lang: S.lang, sessionId: SID, history: hist })
-    }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (body) {
-      var out = body;
-      try { var j = JSON.parse(body); if (Array.isArray(j)) j = j[0]; out = (j && (j.reply || j.output || j.text || j.message)) || ''; } catch (e) {}
-      out = String(out || '').trim().slice(0, 1200);
-      done(); if (!out) throw 0; push({ r: 'b', k: 't', d: out });
-    }).catch(function () { done(); return fallback(); });
+    queue = queue.then(function () {
+      var hist = S.msgs.filter(function (m) { return m.k === 't' && m.d !== S.name && m.d !== S.addr; }).slice(-7, -1)
+        .map(function (m) { return { role: m.r === 'u' ? 'user' : 'assistant', text: hide(m.d) }; });
+      var rates = {}; CONFIG.products.forEach(function (p) { rates[p.id] = p.price; });
+      var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+      var ty = el('div', 'ty new'); ty.appendChild(el('i')); ty.appendChild(el('i')); ty.appendChild(el('i')); R.body.appendChild(ty); toEnd();
+      var done = function () { clearTimeout(timer); if (ty.parentNode) ty.parentNode.removeChild(ty); };
+      return fetch(CONFIG.aiEndpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
+        body: JSON.stringify({ message: hide(raw), rates: rates, history: hist })
+      }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        var out = String((j && j.reply) || '').trim().slice(0, 900); if (!out) throw 0;
+        done(); push({ r: 'b', k: 't', d: out });
+        if (j.whatsapp) push({ r: 'b', k: 'act', d: [{ k: 'wa', l: 'askWa', x: raw }] });
+        return true;
+      }).catch(function () { done(); return false; });
+    });
+    return queue.then(function (ok) { if (!ok) return fallback(); });
+  }
+  /* Rate list, order, bill aur salam ke liye tayyar jawab (foran). Baqi asal sawal AI ke paas. */
+  function wantsAI(p) {
+    var n = p.tokens.length;
+    if (/^(bill|human)$/.test(p.intent)) return n > 6;
+    if (/^(greet|thanks)$/.test(p.intent)) return n > 4;
+    if (p.items.length) return n > 3 && !(p.priceQ && n <= 6) && p.intent !== 'order';
+    if (/^(rates|order)$/.test(p.intent)) return n > 5;
+    if (/^(time|loc)$/.test(p.intent)) return n > 4;
+    if (/^(bulk|pay|deliv|pure)$/.test(p.intent)) return n > 2;
+    return true;
   }
 
   function handle(raw) {
@@ -854,6 +877,10 @@
       var out = [txt('added', { x: parts.join(S.lang === 'ur' ? '، ' : ', ') })];
       return bot(out);
     }
+    if (wantsAI(p)) return askAI(raw, function () { return local(p, raw); });
+    return local(p, raw);
+  }
+  function local(p, raw) {
     if (p.items.length && !/^(bulk|deliv|time|loc|bill|pay|pure|human)$/.test(p.intent)) {
       var ids = p.items.map(function (i) { return i.id; });
       var lead = [];
