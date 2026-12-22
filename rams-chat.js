@@ -18,7 +18,6 @@
     nameRo: 'Rana Ahmad Milk Shop',
     whatsapp: '923261970055',                 // order isi number par jayega (92 ke saath, + ke baghair)
     phones: ['0323 6717478'],                // call sirf is number par (0326 sirf WhatsApp AI)
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=5F8C%2BQFJ%20Multan',
     hours: [[5, 11], [17, 23]],               // subah 5-11, shaam 5-11 (Pakistan time)
     defaultLang: 'ur',                        // 'ur' = Urdu, 'ro' = Roman Urdu
     side: 'right',                            // 'right' ya 'left'
@@ -106,7 +105,7 @@
     stOpenE: { ur: 'ابھی کھلی ہے، رات 11 بجے تک', ro: 'Khuli hai, raat 11 baje tak' },
     stShutD: { ur: 'ابھی بند ہے، شام 5 بجے کھلے گی', ro: 'Band hai, shaam 5 baje khulegi' },
     stShutN: { ur: 'ابھی بند ہے، صبح 5 بجے کھلے گی', ro: 'Band hai, subah 5 baje khulegi' },
-    loc:     { ur: 'دکان غلہ منڈی میں ہے، سنٹرل جیل کے قریب، ملتان۔', ro: 'Dukaan Ghalla Mandi mein hai, Central Jail ke qareeb, Multan.' },
+    loc:     { ur: 'دکان غلہ منڈی، ملتان میں ہے۔', ro: 'Dukaan Ghalla Mandi, Multan mein hai.' },
     mapBtn:  { ur: 'نقشے پر دیکھیں', ro: 'Naqshe par dekhein' },
     bulk:    { ur: 'شادی، ولیمے اور ہر قسم کی تقریب کے لیے بڑے آرڈر لیتے ہیں۔ تاریخ اور مقدار واٹس ایپ پر بتا دیں، ریٹ اسی وقت مل جائے گا۔',
                ro: 'Shaadi, walime aur har qisam ke function ke liye bare order lete hain. Tareekh aur miqdaar WhatsApp par bata dein, rate usi waqt mil jayega.' },
@@ -700,7 +699,7 @@
     n.target = '_blank'; n.rel = 'noopener';
     if (a.k === 'wa') { label = t(a.l || 'waBtn'); n.href = waLink(a.x || t('waHi')); n.appendChild(icon(I.wa, { fill: 1, size: 20 })); n.appendChild(el('span', '', label)); n.classList.add(fc()); }
     else if (a.k === 'tel') { var ph = CONFIG.phones[a.i] || ''; n.href = 'tel:' + ph.replace(/\s+/g, ''); n.target = ''; n.appendChild(icon(I.tel, { size: 19 })); n.appendChild(el('span', 'ph', ph)); n.classList.add('la'); }
-    else { label = t('mapBtn'); n.href = CONFIG.mapsUrl; n.appendChild(icon(I.pin, { size: 20 })); n.appendChild(el('span', '', label)); n.classList.add(fc()); }
+    else return el('span', '');
     return n;
   }
   function renderMsg(m) {
@@ -807,7 +806,7 @@
       case 'order': return cartInfo().n ? checkout() : bot([txt('empty'), { k: 'rates', d: { t: 'ratesT', ids: allIds() } }]);
       case 'deliv': return bot([txt('deliv')]);
       case 'time': var stx = t(status().key); return bot([txt('time', { s: S.lang === 'ro' ? stx.charAt(0).toLowerCase() + stx.slice(1) : stx })]);
-      case 'loc': return bot([txt('loc'), { k: 'act', d: [{ k: 'map' }] }]);
+      case 'loc': return bot([txt('loc')]);
       case 'bulk': return bot([txt('bulk'), { k: 'act', d: [{ k: 'wa', x: t('bulkWa') }] }]);
       case 'pure': return bot([txt('pure')]);
       case 'pay': return bot([txt('pay'), { k: 'act', d: [{ k: 'wa', x: t('payWa') }] }]);
