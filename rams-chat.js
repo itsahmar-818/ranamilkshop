@@ -114,6 +114,8 @@
                ro: 'Yeh dukaan 1970 se chal rahi hai aur hamara usool aik hi hai: khalis, taza, rozana. Doodh roz taza aata hai aur khalis hota hai.' },
     pay:     { ur: 'ادائیگی اور ماہانہ حساب کی تفصیل واٹس ایپ پر بتا دیتے ہیں۔', ro: 'Payment aur mahana hisaab ki tafseel WhatsApp par bata dete hain.' },
     payWa:   { ur: 'السلام علیکم، ادائیگی کے بارے میں پوچھنا ہے۔', ro: 'Assalam o Alaikum, payment ke baare mein poochna hai.' },
+    bill:    { ur: 'اپنا بل یہاں دیکھیں۔ وہ موبائل نمبر لکھیں جو بل پر چھپا ہے، ہر مہینے کا بل کھل جائے گا۔', ro: 'Apna bill yahan dekhein. Woh mobile number likhein jo bill par chhapa hai, har mahine ka bill khul jayega.' },
+    billBtn: { ur: 'میرا بل دیکھیں', ro: 'Mera bill dekhein' },
     human:   { ur: 'جی ضرور۔ واٹس ایپ کریں یا سیدھا کال کر لیں۔', ro: 'Ji zaroor. WhatsApp karein ya seedha call kar lein.' },
     waBtn:   { ur: 'واٹس ایپ کھولیں', ro: 'WhatsApp kholein' },
     waHi:    { ur: 'السلام علیکم', ro: 'Assalam o Alaikum' },
@@ -211,7 +213,8 @@
     ['deliv', 'deliver ghar$ home$ pohanch pohnch ڈیلیور گھر پہنچ'],
     ['time', 'time$ timing khul band$ open close$ closed$ baje$ kab$ waqt ٹائم وقت کھل بند$ بجے کب$'],
     ['loc', 'address location kahan kidhar map$ pata$ pta$ jagah پتہ پتا ایڈریس کہاں کدھر لوکیشن نقش'],
-    ['pay', 'pay$ payment paise paisa jazz easypaisa advance udhar udhaar mahana monthly bill$ bank ادائیگی پیسے ادھار ماہانہ بل$ ایڈوانس'],
+    ['bill', 'bill$ bills$ hisaab hisab khata$ khaata بل$ حساب کھات'],
+    ['pay', 'pay$ payment paise paisa jazz easypaisa advance udhar udhaar mahana monthly bank ادائیگی پیسے ادھار ماہانہ ایڈوانس'],
     ['pure', 'khalis pure milawat pani$ quality taza fresh asli خالص ملاوٹ پانی تازہ اصلی کوالٹی'],
     ['rates', 'rate price qeemat keemat bhao list$ kitne kitna kitni menu ریٹ قیمت بھاؤ لسٹ کتنے کتنا کتنی'],
     ['order', 'order mangwa chahiye chahye lena$ book$ bhej khareed آرڈر منگوا چاہیے لینا بھیج خرید'],
@@ -307,7 +310,7 @@
     '.right .l{right:20px}.left .l{left:20px}',
     '.l::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--gold);opacity:0;animation:ring 2.6s var(--ease) 1.2s 2}',
     '.l:hover{transform:translateY(-3px)}.l:active{transform:scale(.93)}',
-    '.l svg{animation:tw 2.8s ease-in-out infinite;transform-origin:center}@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.14) rotate(10deg)}}',
+    '.l svg{animation:tw 2.8s ease-in-out 2s 2;transform-origin:center}@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.14) rotate(10deg)}}',
     '.ab{position:absolute;left:-3px;top:-3px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#E8CB7C,#B4841F);box-shadow:0 0 0 2px var(--deep)}',
     '.open .l{opacity:0;pointer-events:none;transform:scale(.5)}',
 
@@ -341,14 +344,14 @@
     '.hn .s{display:block;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.hn .s.la{font-size:12px;line-height:1.4}.hn .s.ur{font-size:11.5px;line-height:1.9;text-align:left}',
     '.lg{flex:none;height:34px;padding:0 11px;border-radius:17px;border:1px solid rgba(232,203,124,.5);background:rgba(255,255,255,.08);color:var(--goldhi);display:inline-flex;align-items:center;transition:background .2s}',
-    '.lg.la{font-size:13px;line-height:1;font-weight:500}.lg.ur{font-size:12.5px;line-height:1.6;padding-bottom:5px}',
+    '.lg.la{font-size:13px;line-height:1;font-weight:500}.lg.ur{font-family:"Nastaliq Mini","Noto Nastaliq Urdu","Urdu Typesetting",serif;font-size:12.5px;line-height:1.6;padding-bottom:5px}',
     '.lg:hover{background:rgba(255,255,255,.14)}',
     '.cl{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:none;display:grid;place-items:center;color:#fff;opacity:.9;transition:background .2s}',
     '.cl:hover{background:rgba(255,255,255,.12)}',
     '.wv{position:absolute;left:0;right:0;bottom:-1px;height:22px;overflow:hidden;pointer-events:none}',
     '.wv svg{position:absolute;left:0;bottom:0;width:200%;height:100%;display:block}',
-    '.wv .w1{fill:rgba(250,248,242,.3);animation:flow 19s linear infinite reverse}',
-    '.wv .w2{fill:var(--milk);animation:flow 13s linear infinite}',
+    '.wv .w1{fill:rgba(250,248,242,.3)}',
+    '.wv .w2{fill:var(--milk)}',
 
     /* baat cheet */
     '.b{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 14px 10px;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:rgba(142,94,76,.35) transparent;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px);mask-image:linear-gradient(180deg,transparent 0,#000 14px)}',
@@ -428,7 +431,6 @@
     '@keyframes rise{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}',
     '@keyframes grow{0%{opacity:.4;transform:scale(.7)}100%{opacity:1;transform:none}}',
     '@keyframes bump{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}',
-    '@keyframes flow{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}',
     '@keyframes drip{0%,100%{transform:translateY(-5px) rotate(45deg) scale(.7);opacity:.3}55%{transform:translateY(4px) rotate(45deg) scale(1);opacity:1}}',
 
     /* mobile: poori screen */
@@ -454,7 +456,7 @@
   function loadFonts() {
     if (fontsDone) return; fontsDone = true;
     try {
-      if (document.querySelector('link[href*="Nastaliq"]')) return;
+      if (document.querySelector('link[href*="Nastaliq"],[data-rams-fonts]')) return;
       var a = document.createElement('link'); a.rel = 'preconnect'; a.href = 'https://fonts.gstatic.com'; a.crossOrigin = 'anonymous';
       var b = document.createElement('link'); b.rel = 'stylesheet';
       b.href = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Manrope:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap';
@@ -531,9 +533,8 @@
       var vv = function () {
         host.style.setProperty('--vh', window.visualViewport.height + 'px');
         host.style.setProperty('--vt', window.visualViewport.offsetTop + 'px');
-        if (S.open) toEnd(true);
       };
-      window.visualViewport.addEventListener('resize', vv); window.visualViewport.addEventListener('scroll', vv); vv();
+      window.visualViewport.addEventListener('resize', function () { vv(); if (S.open) toEnd(true); }); window.visualViewport.addEventListener('scroll', vv); vv();
     }
     setInterval(paintStatus, 60000);
     siteLang(); paintAll(); paintTheme(); lift();
@@ -699,6 +700,7 @@
     n.target = '_blank'; n.rel = 'noopener';
     if (a.k === 'wa') { label = t(a.l || 'waBtn'); n.href = waLink(a.x || t('waHi')); n.appendChild(icon(I.wa, { fill: 1, size: 20 })); n.appendChild(el('span', '', label)); n.classList.add(fc()); }
     else if (a.k === 'tel') { var ph = CONFIG.phones[a.i] || ''; n.href = 'tel:' + ph.replace(/\s+/g, ''); n.target = ''; n.appendChild(icon(I.tel, { size: 19 })); n.appendChild(el('span', 'ph', ph)); n.classList.add('la'); }
+    else if (a.k === 'bill') { n.href = '/bill/'; n.target = ''; n.appendChild(el('span', '', t('billBtn'))); n.classList.add(fc()); }
     else return el('span', '');
     return n;
   }
@@ -810,6 +812,7 @@
       case 'bulk': return bot([txt('bulk'), { k: 'act', d: [{ k: 'wa', x: t('bulkWa') }] }]);
       case 'pure': return bot([txt('pure')]);
       case 'pay': return bot([txt('pay'), { k: 'act', d: [{ k: 'wa', x: t('payWa') }] }]);
+      case 'bill': return bot([txt('bill'), { k: 'act', d: [{ k: 'bill' }] }]);
       case 'human': return bot([txt('human'), { k: 'act', d: [{ k: 'wa' }].concat(CONFIG.phones.map(function (_, i) { return { k: 'tel', i: i }; })) }]);
       case 'thanks': return bot([txt('thanks')]);
       case 'greet': return bot([txt('hello', { shop: shop() })]);
@@ -851,7 +854,7 @@
       var out = [txt('added', { x: parts.join(S.lang === 'ur' ? '، ' : ', ') })];
       return bot(out);
     }
-    if (p.items.length && !/^(bulk|deliv|time|loc|pay|pure|human)$/.test(p.intent)) {
+    if (p.items.length && !/^(bulk|deliv|time|loc|bill|pay|pure|human)$/.test(p.intent)) {
       var ids = p.items.map(function (i) { return i.id; });
       var lead = [];
       if (ids.length === 1) { var one = prod(ids[0]); lead.push(txt('onePrice', { n: S.lang === 'ur' ? one.ur : one.ro, p: t('per', { p: money(one.price), u: unit(one) }) })); }
