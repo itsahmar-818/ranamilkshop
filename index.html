@@ -690,6 +690,17 @@ html[lang="ur"] .bub .who{font-family:var(--sans)}
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .js .bub{opacity:1; transform:none} }
 html[lang="ur"] em{font-style:normal}
+/* today's rates board */
+.rates{padding:8px 0 22px}
+.rates .box{background:var(--surface);border-radius:22px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.rates h2{font-size:22px;margin:0 0 4px}
+.rates .season{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.rates .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin-top:10px}
+.rates button{font:inherit;color:var(--ink);background:var(--soft);border:0;border-radius:14px;padding:10px 12px;text-align:start;cursor:pointer}
+.rates button b{display:block;font-size:18px}
+.rates button span{display:block;font-size:13px;color:var(--muted)}
+.rates button:active{transform:scale(.96)}
+.rates .hint{margin:10px 0 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -751,6 +762,15 @@ html[lang="ur"] em{font-style:normal}
       </div>
     </div>
   </div>
+</section>
+
+<section class="rates" aria-labelledby="ratesH">
+  <div class="wrap"><div class="box">
+    <h2 id="ratesH">Today's rates</h2>
+    <p class="season" id="season" hidden></p>
+    <div class="grid" id="rateGrid"></div>
+    <p class="hint" id="rateHint">Tap an item to add it to your order.</p>
+  </div></div>
 </section>
 
 <section class="stats" aria-label="Rana Ahmad Milk Shop in numbers">
@@ -1147,7 +1167,7 @@ function apply(){
   $$('[data-t]').forEach(el => { const v = d[el.dataset.t]; if (v != null) el.innerHTML = v; });
   $$('[data-tp]').forEach(el => { const v = d[el.dataset.tp]; if (v != null) el.placeholder = v; });
   document.title = L==='ur' ? 'رانا احمد ملک شاپ، ملتان | خالص دودھ، دہی اور دیسی گھی' : 'Rana Ahmad Milk Shop | Pure Milk, Dahi & Desi Ghee in Multan';
-  buildTicker(); renderRows(); status(); updateMsg(); pill();
+  buildTicker(); renderRows(); paintRates(); status(); updateMsg(); pill();
 }
 function setLang(next){
   if (next === L) return;
@@ -1254,6 +1274,22 @@ list.addEventListener('scroll', syncDots, {passive:true}); syncDots();
 
 /* stats */
 $$('[data-count]').forEach((el,i) => el.textContent = [YRS, ITEMS.length, $$('.chips li').length, 24][i]);
+
+/* today's rates, from the same list the order form uses */
+function paintRates(){
+  const ur = L==='ur', m = new Date().getMonth();
+  $('#ratesH').textContent = ur ? 'آج کے ریٹ' : "Today's rates";
+  $('#rateHint').textContent = ur ? 'آرڈر میں شامل کرنے کے لیے چیز پر دبائیں۔' : 'Tap an item to add it to your order.';
+  const winter = m>=10 || m<=1, summer = m>=4 && m<=8;
+  const se = $('#season'); se.hidden = !(winter||summer);
+  if (winter) se.textContent = ur ? '❄️ سردی کا موسم: تازہ کھویا اور دیسی گھی، حلوے کے لیے۔' : '❄️ Winter season: fresh khoya and desi ghee for your halwa.';
+  if (summer) se.textContent = ur ? '☀️ گرمی کا موسم: تازہ دہی، لسی اور رائتے کے لیے۔' : '☀️ Summer season: fresh dahi for lassi and raita.';
+  $('#rateGrid').innerHTML = ITEMS.map((it,i) => `<button type="button" data-rate="${i}"><span>${it[L][0]}</span><b dir="ltr">Rs ${money(it.price)}</b><span>${ur?'فی ':'per '}${it[L][1]}</span></button>`).join('');
+}
+$('#rateGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-rate]'); if (!b) return;
+  const i = +b.dataset.rate; setQty(i, qty[i] + ITEMS[i].step); go('#order');
+});
 
 /* init */
 try{ const s = localStorage.getItem('lang'); if (s === 'ur') L = 'ur'; }catch(e){}
