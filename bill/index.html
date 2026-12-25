@@ -418,8 +418,13 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wr
     const u = new Uint8Array(buf);
     return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, key, u.slice(12));
   }
-  /* net ka jhatka ho to aik dafa aur koshish */
-  const getBin = (url, ms) => getOnce(url, ms).catch(() => new Promise(r => setTimeout(r, 700)).then(() => getOnce(url, ms)));
+  /* net ka jhatka ho to khud dobara koshish (kul 3) */
+  async function getBin(url, ms) {
+    for (let i = 0; ; i++) {
+      try { return await getOnce(url, ms); }
+      catch (e) { if (i > 1) throw e; await new Promise(r => setTimeout(r, 600)); }
+    }
+  }
   async function getOnce(url, ms) {
     const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store', ...(ms ? { signal: AbortSignal.timeout(ms) } : {}) });
     if (r.status === 404) return null;
