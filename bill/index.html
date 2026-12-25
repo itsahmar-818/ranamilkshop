@@ -418,8 +418,8 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wr
     const u = new Uint8Array(buf);
     return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, key, u.slice(12));
   }
-  async function getBin(url) {
-    const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+  async function getBin(url, ms) {
+    const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store', ...(ms ? { signal: AbortSignal.timeout(ms) } : {}) });
     if (r.status === 404) return null;
     if (!r.ok) throw new Error('net ' + r.status);
     return r.arrayBuffer();
@@ -463,11 +463,26 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wr
   function billUrl(st, b) {
     const k = st.id + '/' + b.f;
     if (!cache.has(k)) cache.set(k, (async () => {
-      const raw = await getBin('/bills/' + k);
+      const raw = await getBin((b.at || '/bills/') + k);
       if (!raw) throw new Error('missing');
       return URL.createObjectURL(new Blob([await dec(st.key, raw)], { type: 'image/png' }));
     })().catch(e => { cache.delete(k); throw e; }));
     return cache.get(k);
+  }
+  /* RAMS app se bheje bill dukan ke laptop par hote hain; laptop band ho to baqi bill phir bhi khulte hain */
+  const SHOP_BILLS = 'https://khata.ranaahmadmilk.shop/m/w/';
+  async function readList(key, raw, at) {
+    return raw ? (JSON.parse(td.decode(await dec(key, raw))).bills || []).map(b => ({ ...b, at })) : [];
+  }
+  async function findBills(id, key) {
+    const [old, shop] = await Promise.allSettled([
+      getBin('/bills/' + id + '/i.bin').then(r => readList(key, r, '/bills/')),
+      getBin(SHOP_BILLS + id + '/i.bin', 12000).then(r => readList(key, r, SHOP_BILLS))]);
+    if (old.status === 'rejected' && !(shop.value || []).length) throw old.reason;
+    const now = shop.value || [];
+    if (shop.status === 'rejected' && !old.value.length) throw shop.reason;
+    /* ek hi bill dono jagah ho to laptop wala (naya) */
+    return now.concat((old.value || []).filter(o => !now.some(b => b.m === o.m && (b.inv === o.inv || b.name === o.name))));
   }
   function msg(s, bad) { $('msg').textContent = s || ''; $('msg').className = 'msg' + (bad ? ' bad' : ''); }
   $('n').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d+\s-]/g, ''); });
@@ -486,9 +501,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wr
     const hide = () => { ov.classList.remove('on'); setTimeout(() => LD.stop(), 380); };
     try {
       const { id, key } = await derive(phone);
-      const raw = await getBin('/bills/' + id + '/i.bin');
-      let list = [];
-      if (raw) list = JSON.parse(td.decode(await dec(key, raw))).bills || [];
+      const list = await findBills(id, key);
       list.sort((a, b) => (b.m || '').localeCompare(a.m || '') || (b.t || 0) - (a.t || 0));
       last = { id, key, list, phone, month: list.length ? list[0].m : '' };
       if (list.length) {
